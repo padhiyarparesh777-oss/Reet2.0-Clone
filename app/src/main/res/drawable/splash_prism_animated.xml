@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash icon: animated Reet2.0 Emerald Spark mark -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+
+            <!-- Breathing emerald halo -->
+            <group
+                android:name="halo"
+                android:pivotX="54"
+                android:pivotY="54"
+                android:scaleX="0.65"
+                android:scaleY="0.65">
+                <path
+                    android:name="halo_path"
+                    android:fillAlpha="0"
+                    android:pathData="M24,54a30,30 0,1 0,60 0a30,30 0,1 0,-60 0Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="radial"
+                            android:centerX="54"
+                            android:centerY="54"
+                            android:gradientRadius="30"
+                            android:startColor="#6634D399"
+                            android:endColor="#0034D399" />
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- Outer ring -->
+            <path
+                android:pathData="M54,28 A26,26 0 1,0 54,80 A26,26 0 1,0 54,28 Z"
+                android:strokeWidth="1.8"
+                android:fillColor="#00000000">
+                <aapt:attr name="android:strokeColor">
+                    <gradient
+                        android:type="linear"
+                        android:startX="32"
+                        android:startY="32"
+                        android:endX="76"
+                        android:endY="76">
+                        <item android:offset="0" android:color="#FFA7F3D0" />
+                        <item android:offset="0.5" android:color="#FF10B981" />
+                        <item android:offset="1" android:color="#FF059669" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <!-- Spark -->
+            <group
+                android:name="spark"
+                android:pivotX="54"
+                android:pivotY="54"
+                android:scaleX="0.92"
+                android:scaleY="0.92">
+                <path android:pathData="M54,32 C54.8,46.2 61.8,53.2 76,54 C61.8,54.8 54.8,61.8 54,76 C53.2,61.8 46.2,54.8 32,54 C46.2,53.2 53.2,46.2 54,32 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="36"
+                            android:startY="34"
+                            android:endX="72"
+                            android:endY="74">
+                            <item android:offset="0" android:color="#FFFFFFFF" />
+                            <item android:offset="0.45" android:color="#FF6EE7B7" />
+                            <item android:offset="1" android:color="#FF059669" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path
+                    android:fillColor="#FFFFFFFF"
+                    android:fillAlpha="0.9"
+                    android:pathData="M54,48 L60,54 L54,60 L48,54 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="halo">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="450"
+                android:interpolator="@android:interpolator/linear">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.65" />
+                    <keyframe android:fraction="0.7" android:value="1.08" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1" android:value="1" android:interpolator="@interpolator/splash_ease" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.65" />
+                    <keyframe android:fraction="0.7" android:value="1.08" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1" android:value="1" android:interpolator="@interpolator/splash_ease" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="halo_path">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:duration="300"
+                    android:interpolator="@interpolator/splash_soft" />
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:valueFrom="1"
+                    android:valueTo="0.65"
+                    android:valueType="floatType"
+                    android:duration="1200"
+                    android:startOffset="500"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@interpolator/splash_ease" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="spark">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="450"
+                android:interpolator="@interpolator/splash_ease">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueFrom="0.92" android:valueTo="1" android:valueType="floatType" />
+                <propertyValuesHolder android:propertyName="scaleY" android:valueFrom="0.92" android:valueTo="1" android:valueType="floatType" />
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>
