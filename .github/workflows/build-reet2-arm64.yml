@@ -29,6 +29,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version-file: 'agy_ide_bridge/go.mod'
+          cache-dependency-path: 'agy_ide_bridge/go.sum'
 
       - name: Cache persistent debug keystore
         id: cache-keystore
